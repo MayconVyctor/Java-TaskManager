@@ -11,10 +11,10 @@ function App() {
   const [newCategoryName, setNewCategoryName] = useState("");
   const [activeTab, setActiveTab] = useState("tasks");
   
-  // Estado para tema (standard, light, darker)
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'standard';
+    return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
   });
+  const nextThemeLabel = theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro';
 
   // Aplicar tema no html/body
   useEffect(() => {
@@ -119,24 +119,15 @@ function App() {
             <h1 id="title">To Do List.</h1>
           </div>
           
-          {/* SELETORES DE TEMA CIRCULARES */}
-          <div className="flexrow-container">
-            <button 
-              className={`theme-selector standard-theme ${theme === 'standard' ? 'active' : ''}`}
-              onClick={() => setTheme('standard')}
-              title="Tema Padrão"
-            />
-            <button 
-              className={`theme-selector light-theme ${theme === 'light' ? 'active' : ''}`}
-              onClick={() => setTheme('light')}
-              title="Tema Claro"
-            />
-            <button 
-              className={`theme-selector darker-theme ${theme === 'darker' ? 'active' : ''}`}
-              onClick={() => setTheme('darker')}
-              title="Tema Escuro Profundo"
-            />
-          </div>
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}
+            aria-label={nextThemeLabel}
+            title={nextThemeLabel}
+          >
+            <span aria-hidden="true">{theme === 'dark' ? '☀︎' : '☾'}</span>
+          </button>
         </div>
       </header>
 
